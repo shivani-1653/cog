@@ -1,0 +1,14 @@
+<h2>Student Profile</h2>
+
+<h3>Enrolled Courses</h3>
+
+<div *ngIf="courses.length === 0">
+  <p>No courses enrolled.</p>
+</div>
+
+<ul *ngIf="courses.length > 0">
+  <li *ngFor="let course of courses">
+    <strong>{{ course.name }}</strong>
+    ({{ course.code }}) - {{ course.credits }} Credits
+  </li>
+</ul>
