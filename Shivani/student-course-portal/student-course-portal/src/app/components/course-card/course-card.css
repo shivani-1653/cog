@@ -1,0 +1,12 @@
+.card--enrolled {
+  background: #d4ffd4;
+}
+
+.card--full {
+  border: 2px solid orange;
+}
+
+.expanded {
+  min-height: 200px;
+  transition: 0.3s;
+}

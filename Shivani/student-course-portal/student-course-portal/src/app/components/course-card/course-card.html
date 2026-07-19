@@ -1,0 +1,21 @@
+<div
+  [ngClass]="cardClasses"
+  [ngStyle]="{ 'border-left': '5px solid ' + getBorderColor() }"
+  appHighlight="yellow"
+>
+  <h2>{{ course.name }}</h2>
+
+  <p>ID: {{ course.id }}</p>
+  <p>Code: {{ course.code }}</p>
+
+  <p>Credits: {{ course.credits | creditLabel }}</p>
+
+  <div [ngSwitch]="course.gradeStatus">
+    <span *ngSwitchCase="'passed'" style="color: green">Passed</span>
+    <span *ngSwitchCase="'failed'" style="color: red">Failed</span>
+    <span *ngSwitchDefault style="color: gray">Pending</span>
+  </div>
+
+  <button (click)="enroll()">Enroll</button>
+  <button (click)="toggleDetails()">Show Details</button>
+</div>
